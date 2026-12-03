@@ -16,7 +16,7 @@ fn main() -> io::Result<()> {
 
     let p2 = part2(&forest);
 
-    println!("{p2}");
+    println!("ans: {p2}");
 
     Ok(())
 }
@@ -53,22 +53,21 @@ fn part2(forest: &Vec<Vec<char>>) -> i64 {
                         if forest[d][k] == '#' {
                             let disth = k - j;
                             let distv = d - i;
-                            println!("d:{d} k:{k}");
                             if d + disth >= forest.len() {
                                 break;
                             }
-                            if k - distv < 0 {
+                            if k < distv {
                                 break;
                             }
 
-                            if j - distv < 0 {
+                            if j < distv {
                                 break;
                             }
                             if i + disth >= forest.len() {
                                 break;
                             }
                             if forest[d + disth][k - distv] == '#'
-                                && forest[j - distv][i + disth] == '#'
+                                && forest[i + disth][j-distv] == '#'
                             {
                                 count += 1;
                             }
